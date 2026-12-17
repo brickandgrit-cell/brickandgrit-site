@@ -184,6 +184,7 @@ def main():
         open(os.path.join(OUT, sec, "index.html"), "w").write(redirect("../index.html" + anchor))
     open(os.path.join(OUT, "404.html"), "w").write(redirect("/"))
     print("built", len(st), "stories")
+    import the_line; the_line.main()
 
 if __name__ == "__main__":
     main()
