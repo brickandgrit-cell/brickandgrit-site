@@ -2,6 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore New York City writing from 1971 to 1999, with a Bronx-centered timeline, artist profiles and animated subway routes."><link rel="canonical" href="https://brickandgrit.de/brick-atlas/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Brick Atlas NYC · Brick & Grit</title><link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script></head>
 <body><header><a class="brand" href="/" aria-label="Brick &amp; Grit home">BRICK<span class="amp">&amp;</span>GRIT</a><span class="mast">FIELD ARCHIVE / NEW YORK CITY</span><span class="edition">1971–1999</span></header>
 <main><section class="intro"><div><p class="label"><span class="dot"></span> CHAPTER 01 / NYC THROUGH THE BRONX</p><h1>BRICK ATLAS<span> NYC</span></h1></div><p class="introtext">From signatures on trains to murals on neighborhood walls. A Bronx-centered history of New York writing, 1971–1999.</p></section>
+<section id="train3d" class="t3d" aria-label="Animated 3D subway train"><style>
+.t3d{position:relative;border-block:1px solid var(--line);background:#0c0c0c}
+.t3d .stage canvas{display:block;width:100%;cursor:grab;touch-action:pan-y}
+.t3d .stage canvas:active{cursor:grabbing}
+.t3d .cap{position:absolute;left:4vw;bottom:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:700 .72rem/1.2 ui-monospace,monospace;letter-spacing:.13em;color:var(--dim);pointer-events:none}
+.t3d .cap button{pointer-events:auto;background:var(--ink);color:var(--black);border:0;border-radius:999px;padding:10px 16px;font:inherit;letter-spacing:.1em}
+</style><div class="stage"></div>
+<div class="cap"><button class="t3d-toggle" type="button">Stop the train</button><span>3D · DRAG TO LOOK AROUND · ILLUSTRATION, NOT AN ARCHIVAL PHOTO</span></div>
+</section><script type="module" src="train3d.js"></script>
 <div class="desk">
 <section class="map" aria-label="Geographic map of New York City">
 <div class="maptag"><span>NYC / SUBWAY WRITING</span><strong id="mapyear">1977</strong></div>

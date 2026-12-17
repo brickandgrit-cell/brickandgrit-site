@@ -24,8 +24,9 @@ def header(pre):
     return f"""<header class="site-head">
   <a class="logo" href="{pre}index.html" aria-label="Brick &amp; Grit home"><span>Brick</span><span>&amp;Grit</span></a>
   <nav class="nav">
-    <a href="{pre}index.html#stories">Stories</a>
     <a href="{pre}index.html#interviews">Interviews</a>
+    <a href="{pre}index.html#magazine">Magazine</a>
+    <a href="{pre}index.html#artists">Artists</a>
     <a href="{pre}brick-atlas/">Brick Atlas</a>
     <a href="{pre}index.html#about">About</a>
     <a href="{pre}index.html#work">Work with us</a>
@@ -113,7 +114,7 @@ def card(s):
     img = f'<img src="assets/img/{s["slug"]}/{s["cover"]}" alt="" loading="lazy">' if s.get("cover") else ""
     return f"""<a class="card" href="{C.url(s)}" data-f="{s['filter']}" style="{style}">
   <div class="pic">{img}</div>
-  <div class="meta"><span class="kicker">{E(s['label'])}</span><h3>{E(s['title'])}</h3><p>{E(s['dek'])}</p></div>
+  <div class="meta"><span class="kicker">{E(s['label'])}</span><h3>{E(s.get('name') or s['title'])}</h3><p>{E(s['title'])}</p></div>
 </a>"""
 
 def index():
@@ -121,8 +122,14 @@ def index():
     names = "".join(f"<span>{E(n)}</span>" for n in C.MARQUEE * 2)
     cards = "\n".join(card(s) for s in st)
     filters = "".join(f'<button data-f="{k}">{E(v)}</button>' for k, v in C.FILTERS)
-    ints = sorted([s for s in st if s["filter"] == "interviews"], key=lambda s: s["label"])
-    rows = "\n".join(f'<a class="irow" href="{C.url(s)}" data-img="assets/img/{s["slug"]}/{s["cover"]}" style="--c:{s["color"]}"><span class="num">{E(s["label"].split()[-1])}</span><span class="who">{E(s.get("name", s["title"]))}</span><span class="what">{E(s["title"])}</span><span class="arr">↗</span></a>' for s in ints)
+    groups = ""
+    for key, name, sub in C.GROUPS:
+        items = [x for x in st if x.get("group") == key]
+        if key == "interviews": items.sort(key=lambda x: x["label"], reverse=True)
+        groups += f'''<section class="section shelf" id="{key}">
+  <div class="section-head"><div><div class="eyebrow">{E(sub)}</div><h2>{E(name)}</h2></div><span class="count-tag">{len(items):02d}</span></div>
+  <div class="cards">{"".join(card(x) for x in items)}</div>
+</section>'''
     return head("Brick & Grit — Culture, built from the street up", "Independent editorial platform on graffiti, street art and hip-hop culture. Interviews, portraits and stories from Hamburg to the world.", "") + f"""
 <body class="home">
 {header('')}
@@ -133,16 +140,7 @@ def index():
   <span class="scroll">Scroll ↓</span>
 </section>
 <div class="marquee" aria-hidden="true"><div class="track">{names}</div></div>
-<section class="section" id="stories">
-  <div class="section-head"><div><div class="eyebrow">Latest</div><h2>Stories</h2></div>
-  <div class="filters"><button class="on" data-f="all">All</button>{filters}</div></div>
-  <div class="masonry">{cards}</div>
-</section>
-<section class="section dark2" id="interviews">
-  <div class="section-head"><div><div class="eyebrow">Brick by Brick</div><h2>Interviews</h2></div></div>
-  <div class="ilist">{rows}</div>
-  <img class="hover-img" alt="">
-</section>
+{groups}
 <section class="duo">
   <a class="tile" href="writers-league/" style="--c:#E8231F;--ci:#fff"><small>Writers League · First edition</small><h3>ISCO wins.<br>REVOK made the call.</h3><span>Read the verdict ↗</span></a>
   <a class="tile" href="brick-atlas/" style="--c:#f4f1ea;--ci:#0b0b0b"><small>Brick Atlas · Chapter 01</small><h3>New York writing,<br>1971–1999.</h3><span>Explore the atlas ↗</span></a>

@@ -10,8 +10,8 @@
 
   // mobile menu
   const mb=$('.menu-btn'),nav=$('.nav');
-  if(mb&&nav){mb.addEventListener('click',()=>{nav.classList.toggle('open');mb.textContent=nav.classList.contains('open')?'CLOSE':'MENU';});
-    $$('a',nav).forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.textContent='MENU';}));}
+  if(mb&&nav){mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');document.body.classList.toggle('menu-open',o);mb.textContent=o?'CLOSE':'MENU';});
+    $$('a',nav).forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');document.body.classList.remove('menu-open');mb.textContent='MENU';}));}
 
   // reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});

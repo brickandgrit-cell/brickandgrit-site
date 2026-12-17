@@ -7,6 +7,7 @@ spec = importlib.util.spec_from_file_location("ns", os.path.join(HERE, "new_stor
 NS = importlib.util.module_from_spec(spec); spec.loader.exec_module(NS)
 NEW = {s["slug"]: s for s in NS.STORIES}
 
+GROUPS = [("interviews","Interviews","Brick by Brick"),("magazine","Magazine","Stories & reportage"),("artists","Artists","Brick Portraits & features")]
 FILTERS = [("interviews", "Interviews"), ("portraits", "Brick Portraits"), ("magazine", "Magazine"), ("league", "Writers League")]
 MARQUEE = ["Dejoe", "Jet Leg", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "Brick Atlas"]
 
@@ -25,26 +26,26 @@ def new(slug, **kw):
     s = dict(NEW[slug]); s["body"] = [tuple(b) for b in s["body"]]; s.update(kw); return s
 
 STORIES = [
-  new("dejoe", section="stories", label="Brick Portraits", filter="portraits", date_h="December 2026",
+  new("dejoe", section="stories", label="Brick Portraits", filter="portraits", group="artists", date_h="December 2026",
       color="#F2C230", ink="#0b0b0b", cover="01.jpg", slides=slides("dejoe", 11)),
-  new("jet-leg", section="interviews", label="Interview 005", filter="interviews", date_h="December 2026",
+  new("jet-leg", section="interviews", label="Interview 005", filter="interviews", group="interviews", date_h="December 2026",
       color="#16267A", ink="#ffffff", cover="01.jpg", slides=slides("jet-leg", 8)),
-  legacy("writers-league", section="", label="Writers League", filter="league", date_h="December 2026", place="Bogotá, Colombia",
+  legacy("writers-league", section="", label="Writers League", filter="league", group="magazine", date_h="December 2026", place="Bogotá, Colombia",
       color="#E8231F", ink="#ffffff", cover="cover.jpg", ig="https://www.instagram.com/p/Dgd3Ei-iCq-/", name="ISCO"),
-  legacy("flora-bunker", section="magazine", label="Graffiti reportage", filter="magazine", date_h="November 2026", place="Hamburg, Germany",
+  legacy("flora-bunker", section="magazine", label="Graffiti reportage", filter="magazine", group="magazine", date_h="November 2026", place="Hamburg, Germany",
       color="#2F7D4F", ink="#ffffff", cover="cover.jpg", slides=slides("flora-bunker", 11), credit="Photos by Raw Vision (@raw.visionstudios_)",
       ig="https://www.instagram.com/p/DgFuknCCFpm/", name="HEIS & UPTOWN DANNY"),
-  legacy("ivano-atzori", section="interviews", label="Interview 004", filter="interviews", date_h="November 2026", place="Milan, Italy",
+  legacy("ivano-atzori", section="interviews", label="Interview 004", filter="interviews", group="interviews", date_h="November 2026", place="Milan, Italy",
       color="#C9C3B6", ink="#0b0b0b", cover="cover.jpg", ig="https://www.instagram.com/p/DfPnFOaCHni/", name="Ivano Atzori"),
-  legacy("virgil-abloh", section="magazine", label="Magazine 002", filter="magazine", date_h="November 2026", place="Fashion & culture",
+  legacy("virgil-abloh", section="magazine", label="Magazine 002", filter="magazine", group="magazine", date_h="November 2026", place="Fashion & culture",
       color="#F07D1A", ink="#0b0b0b", cover="01.jpg", slides=slides("virgil-abloh", 20), ig="https://www.instagram.com/p/DfiJEiKiAZN/", name="Virgil Abloh"),
-  legacy("propaganda", section="magazine", label="Magazine 001", filter="magazine", date_h="November 2026", place="Rome, Italy",
+  legacy("propaganda", section="magazine", label="Magazine 001", filter="magazine", group="magazine", date_h="November 2026", place="Rome, Italy",
       color="#7A1E2B", ink="#ffffff", cover="01.jpg", slides=slides("propaganda", 19), ig="https://www.instagram.com/p/DfUu5y7iFhX/", name="Propaganda"),
-  legacy("felipe-pantone", section="interviews", label="Interview 003", filter="interviews", date_h="October 2026", place="Valencia, Spain",
+  legacy("felipe-pantone", section="interviews", label="Interview 003", filter="interviews", group="interviews", date_h="October 2026", place="Valencia, Spain",
       color="#00C2D1", ink="#0b0b0b", cover="cover.jpg", ig="https://www.instagram.com/p/DeMwsFYiMfI/", name="Felipe Pantone"),
-  legacy("revok", section="interviews", label="Interview 001", filter="interviews", date_h="October 2026", place="Detroit / Los Angeles",
+  legacy("revok", section="interviews", label="Interview 001", filter="interviews", group="interviews", date_h="October 2026", place="Detroit / Los Angeles",
       color="#1F6FEB", ink="#ffffff", cover="01.jpg", slides=slides("revok", 10), ig="https://www.instagram.com/p/Dd9piKulpzi/", name="REVOK"),
-  legacy("lady-pink", section="interviews", label="Interview 002", filter="interviews", date_h="September 2026", place="New York City",
+  legacy("lady-pink", section="interviews", label="Interview 002", filter="interviews", group="interviews", date_h="September 2026", place="New York City",
       color="#FF5FA2", ink="#0b0b0b", cover="01.jpg", slides=slides("lady-pink", 10), ig="https://www.instagram.com/p/DdZWOzwiIIS/", name="Lady Pink"),
 ]
 
