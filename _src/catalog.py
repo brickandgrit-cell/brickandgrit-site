@@ -9,7 +9,7 @@ NEW = {s["slug"]: s for s in NS.STORIES}
 
 GROUPS = [("interviews","Interviews","Brick by Brick"),("magazine","Magazine","Stories & reportage"),("artists","Artists","Brick Portraits & features")]
 FILTERS = [("interviews", "Interviews"), ("portraits", "Brick Portraits"), ("magazine", "Magazine"), ("league", "Writers League")]
-MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "ENERI", "DAIM", "v0y4g3", "Wholetrain", "Brick Atlas"]
+MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "ENERI", "DAIM", "v0y4g3", "Wholetrain", "BOOGIE", "VILE", "SCAE", "SOFLES", "Brick Atlas"]
 
 def slides(slug, n, start=1):
     return [f"{i:02d}.jpg" for i in range(start, n + 1)]
@@ -53,16 +53,26 @@ STORIES = [
       color="#7A1E2B", ink="#ffffff", cover="01.jpg", slides=slides("propaganda", 19), ig="https://www.instagram.com/p/DfUu5y7iFhX/", name="Propaganda"),
   legacy("felipe-pantone", section="interviews", label="Interview 003", filter="interviews", group="interviews", date_h="October 2026", place="Valencia, Spain",
       color="#00C2D1", ink="#0b0b0b", cover="cover.jpg", slides=slides("felipe-pantone", 15), ig="https://www.instagram.com/p/DeMwsFYiMfI/", name="Felipe Pantone"),
+  new("boogie", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#FF3EA5", ink="#0b0b0b", cover="01.jpg", slides=slides("boogie", 11), ig="https://www.instagram.com/p/DfDHgI3kXUy/"),
+  new("vile", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#D7462E", ink="#ffffff", cover="01.jpg", slides=slides("vile", 12), ig="https://www.instagram.com/p/De7Hxb1CIhL/"),
+  new("scae", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#7FB241", ink="#0b0b0b", cover="01.jpg", slides=slides("scae", 12), ig="https://www.instagram.com/p/DekBM-sCGFI/"),
   new("daim", section="stories", label="Brick Portraits", filter="portraits", group="artists",
       color="#5BB8E8", ink="#0b0b0b", cover="01.jpg", slides=slides("daim", 15), ig="https://www.instagram.com/p/DepJ_b2iJZG/"),
   new("v0y4g3", section="stories", label="Brick Portraits", filter="portraits", group="artists",
       color="#3FA34D", ink="#0b0b0b", cover="01.jpg", slides=slides("v0y4g3", 12), ig="https://www.instagram.com/p/DeSFieJCNsW/"),
+  new("sofles", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#FF7A1A", ink="#0b0b0b", cover="01.jpg", slides=slides("sofles", 15), ig="https://www.instagram.com/p/DePcfH0COyQ/"),
   new("crash", section="interviews", label="Interview 005", filter="interviews", group="interviews",
       color="#FFD400", ink="#0b0b0b", cover="01.jpg", slides=slides("crash", 10), ig="https://www.instagram.com/p/De95_u0iH1S/"),
   legacy("revok", section="interviews", label="Interview 001", filter="interviews", group="interviews", date_h="October 2026", place="Detroit / Los Angeles",
       color="#1F6FEB", ink="#ffffff", cover="01.jpg", slides=slides("revok", 10), ig="https://www.instagram.com/p/Dd9piKulpzi/", name="REVOK"),
   legacy("lady-pink", section="interviews", label="Interview 002", filter="interviews", group="interviews", date_h="September 2026", place="New York City",
       color="#FF5FA2", ink="#0b0b0b", cover="01.jpg", slides=slides("lady-pink", 10), ig="https://www.instagram.com/p/DdZWOzwiIIS/", name="Lady Pink"),
+  new("pantone", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#0A3DFF", ink="#ffffff", cover="01.jpg", slides=slides("pantone", 20), ig="https://www.instagram.com/p/DcoG726CJEp/"),
 ]
 
 def url(s):
