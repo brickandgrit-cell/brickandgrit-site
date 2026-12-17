@@ -9,7 +9,7 @@ NEW = {s["slug"]: s for s in NS.STORIES}
 
 GROUPS = [("interviews","Interviews","Brick by Brick"),("magazine","Magazine","Stories & reportage"),("artists","Artists","Brick Portraits & features")]
 FILTERS = [("interviews", "Interviews"), ("portraits", "Brick Portraits"), ("magazine", "Magazine"), ("league", "Writers League")]
-MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "Brick Atlas"]
+MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "ENERI", "DAIM", "v0y4g3", "Wholetrain", "Brick Atlas"]
 
 def slides(slug, n, start=1):
     return [f"{i:02d}.jpg" for i in range(start, n + 1)]
@@ -30,6 +30,10 @@ STORIES = [
       color="#F2C230", ink="#0b0b0b", cover="01.jpg", slides=slides("dejoe", 11)),
   new("jet-leg", section="interviews", label="Interview 008", filter="interviews", group="interviews", date_h="December 2026",
       color="#16267A", ink="#ffffff", cover="01.jpg", slides=slides("jet-leg", 8)),
+  new("isco", section="interviews", label="Interview 009", filter="interviews", group="interviews",
+      color="#FCD015", ink="#0b0b0b", cover="01.jpg", slides=slides("isco", 12), ig="https://www.instagram.com/p/Dg3AjcciHi5/"),
+  new("eneri", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#D9D4CB", ink="#0b0b0b", cover="01.jpg", slides=slides("eneri", 13), ig="https://www.instagram.com/p/DgyEn_MCF4z/"),
   new("risk", section="interviews", label="Interview 007", filter="interviews", group="interviews",
       color="#E8E2D0", ink="#0b0b0b", cover="01.jpg", slides=slides("risk", 15), ig="https://www.instagram.com/p/Dg0CXfBCFiJ/"),
   legacy("writers-league", section="", label="Writers League", filter="league", group="magazine", date_h="December 2026", place="Bogotá, Colombia",
@@ -37,6 +41,8 @@ STORIES = [
   legacy("flora-bunker", section="magazine", label="Graffiti reportage", filter="magazine", group="magazine", date_h="November 2026", place="Hamburg, Germany",
       color="#2F7D4F", ink="#ffffff", cover="cover.jpg", slides=slides("flora-bunker", 11), credit="Photos by Raw Vision (@raw.visionstudios_)",
       ig="https://www.instagram.com/p/DgFuknCCFpm/", name="HEIS & UPTOWN DANNY"),
+  new("whole-train", section="magazine", label="Magazine 003", filter="magazine", group="magazine",
+      color="#F2541B", ink="#0b0b0b", cover="01.jpg", slides=slides("whole-train", 11), ig="https://www.instagram.com/p/DfuiWpiiKBC/"),
   new("jelous", section="interviews", label="Interview 006", filter="interviews", group="interviews",
       color="#FF2E88", ink="#0b0b0b", cover="01.jpg", slides=slides("jelous", 11), ig="https://www.instagram.com/p/DffByDMiPvB/"),
   legacy("ivano-atzori", section="interviews", label="Interview 004", filter="interviews", group="interviews", date_h="November 2026", place="Milan, Italy",
@@ -47,6 +53,10 @@ STORIES = [
       color="#7A1E2B", ink="#ffffff", cover="01.jpg", slides=slides("propaganda", 19), ig="https://www.instagram.com/p/DfUu5y7iFhX/", name="Propaganda"),
   legacy("felipe-pantone", section="interviews", label="Interview 003", filter="interviews", group="interviews", date_h="October 2026", place="Valencia, Spain",
       color="#00C2D1", ink="#0b0b0b", cover="cover.jpg", slides=slides("felipe-pantone", 15), ig="https://www.instagram.com/p/DeMwsFYiMfI/", name="Felipe Pantone"),
+  new("daim", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#5BB8E8", ink="#0b0b0b", cover="01.jpg", slides=slides("daim", 15), ig="https://www.instagram.com/p/DepJ_b2iJZG/"),
+  new("v0y4g3", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#3FA34D", ink="#0b0b0b", cover="01.jpg", slides=slides("v0y4g3", 12), ig="https://www.instagram.com/p/DeSFieJCNsW/"),
   new("crash", section="interviews", label="Interview 005", filter="interviews", group="interviews",
       color="#FFD400", ink="#0b0b0b", cover="01.jpg", slides=slides("crash", 10), ig="https://www.instagram.com/p/De95_u0iH1S/"),
   legacy("revok", section="interviews", label="Interview 001", filter="interviews", group="interviews", date_h="October 2026", place="Detroit / Los Angeles",
