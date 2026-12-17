@@ -51,7 +51,7 @@ img{display:block;max-width:100%}
 @keyframes rise{to{transform:none}}
 .hero .tag{position:absolute;left:var(--pad);bottom:28px;max-width:460px;font-size:15px;line-height:1.5;color:#cfccc4}
 .hero .scroll{position:absolute;right:var(--pad);bottom:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;color:#cfccc4}
-.hero .blob{position:absolute;width:20vmax;height:20vmax;border-radius:50%;filter:blur(60px);opacity:.38;background:var(--accent);left:var(--bx,60%);top:var(--by,40%);transform:translate(-50%,-50%);transition:background .6s;pointer-events:none;z-index:-1}
+.hero .blob{position:absolute;width:clamp(140px,16vw,280px);height:clamp(140px,16vw,280px);border-radius:50%;filter:blur(50px);opacity:.3;background:var(--accent);left:var(--bx,60%);top:var(--by,40%);transform:translate(-50%,-50%);transition:background .6s;pointer-events:none;z-index:-1}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--display);font-size:clamp(28px,5vw,64px);text-transform:uppercase;letter-spacing:.01em}
