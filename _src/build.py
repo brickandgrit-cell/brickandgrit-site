@@ -22,7 +22,7 @@ def head(title, desc, pre, img=None):
 
 def header(pre):
     return f"""<header class="site-head">
-  <a class="logo" href="{pre}index.html" aria-label="Brick &amp; Grit home"><span>Brick</span><span>&amp;Grit</span></a>
+  <a class="logo" href="{pre}index.html" aria-label="Brick &amp; Grit home"><img src="{pre}assets/img/brand/wordmark.png" alt="Brick &amp; Grit"></a>
   <nav class="nav">
     <a href="{pre}index.html#interviews">Interviews</a>
     <a href="{pre}index.html#magazine">Magazine</a>
