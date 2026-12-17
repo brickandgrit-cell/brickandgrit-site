@@ -1,0 +1,52 @@
+# Brick & Grit — every story on the site, newest first.
+# Legacy texts come from the original brickandgrit.de pages (legacy.json), unchanged.
+import json, os, importlib.util
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEG = json.load(open(os.path.join(HERE, "legacy.json")))
+spec = importlib.util.spec_from_file_location("ns", os.path.join(HERE, "new_stories.py"))
+NS = importlib.util.module_from_spec(spec); spec.loader.exec_module(NS)
+NEW = {s["slug"]: s for s in NS.STORIES}
+
+FILTERS = [("interviews", "Interviews"), ("portraits", "Brick Portraits"), ("magazine", "Magazine"), ("league", "Writers League")]
+MARQUEE = ["Dejoe", "Jet Leg", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "Brick Atlas"]
+
+def slides(slug, n, start=1):
+    return [f"{i:02d}.jpg" for i in range(start, n + 1)]
+
+def legacy(key, **kw):
+    L = LEG[key]
+    d = dict(title=L["title"], dek=L["deck"], body=[tuple(b) for b in L["blocks"]], legacy=True)
+    if "pull" in L: d["pull"] = L["pull"]
+    if "credit" in L: d["credit"] = L["credit"]
+    d.update(kw); d["slug"] = key
+    return d
+
+def new(slug, **kw):
+    s = dict(NEW[slug]); s["body"] = [tuple(b) for b in s["body"]]; s.update(kw); return s
+
+STORIES = [
+  new("dejoe", section="stories", label="Brick Portraits", filter="portraits", date_h="December 2026",
+      color="#F2C230", ink="#0b0b0b", cover="01.jpg", slides=slides("dejoe", 11)),
+  new("jet-leg", section="interviews", label="Interview 005", filter="interviews", date_h="December 2026",
+      color="#16267A", ink="#ffffff", cover="01.jpg", slides=slides("jet-leg", 8)),
+  legacy("writers-league", section="", label="Writers League", filter="league", date_h="December 2026", place="Bogotá, Colombia",
+      color="#E8231F", ink="#ffffff", cover="cover.jpg", ig="https://www.instagram.com/p/Dgd3Ei-iCq-/", name="ISCO"),
+  legacy("flora-bunker", section="magazine", label="Graffiti reportage", filter="magazine", date_h="November 2026", place="Hamburg, Germany",
+      color="#2F7D4F", ink="#ffffff", cover="cover.jpg", slides=slides("flora-bunker", 11), credit="Photos by Raw Vision (@raw.visionstudios_)",
+      ig="https://www.instagram.com/p/DgFuknCCFpm/", name="HEIS & UPTOWN DANNY"),
+  legacy("ivano-atzori", section="interviews", label="Interview 004", filter="interviews", date_h="November 2026", place="Milan, Italy",
+      color="#C9C3B6", ink="#0b0b0b", cover="cover.jpg", ig="https://www.instagram.com/p/DfPnFOaCHni/", name="Ivano Atzori"),
+  legacy("virgil-abloh", section="magazine", label="Magazine 002", filter="magazine", date_h="November 2026", place="Fashion & culture",
+      color="#F07D1A", ink="#0b0b0b", cover="01.jpg", slides=slides("virgil-abloh", 20), ig="https://www.instagram.com/p/DfiJEiKiAZN/", name="Virgil Abloh"),
+  legacy("propaganda", section="magazine", label="Magazine 001", filter="magazine", date_h="November 2026", place="Rome, Italy",
+      color="#7A1E2B", ink="#ffffff", cover="01.jpg", slides=slides("propaganda", 19), ig="https://www.instagram.com/p/DfUu5y7iFhX/", name="Propaganda"),
+  legacy("felipe-pantone", section="interviews", label="Interview 003", filter="interviews", date_h="October 2026", place="Valencia, Spain",
+      color="#00C2D1", ink="#0b0b0b", cover="cover.jpg", ig="https://www.instagram.com/p/DeMwsFYiMfI/", name="Felipe Pantone"),
+  legacy("revok", section="interviews", label="Interview 001", filter="interviews", date_h="October 2026", place="Detroit / Los Angeles",
+      color="#1F6FEB", ink="#ffffff", cover="01.jpg", slides=slides("revok", 10), ig="https://www.instagram.com/p/Dd9piKulpzi/", name="REVOK"),
+  legacy("lady-pink", section="interviews", label="Interview 002", filter="interviews", date_h="September 2026", place="New York City",
+      color="#FF5FA2", ink="#0b0b0b", cover="01.jpg", slides=slides("lady-pink", 10), ig="https://www.instagram.com/p/DdZWOzwiIIS/", name="Lady Pink"),
+]
+
+def url(s):
+    return f'{s["section"]}/{s["slug"]}/' if s["section"] else f'{s["slug"]}/'

@@ -26,6 +26,10 @@
     const f=btn.dataset.f;$$('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&!c.dataset.f.split(' ').includes(f)));
   }));
 
+  // interviews list: floating cover preview
+  const hi=$('.hover-img');
+  if(hi){$$('.irow').forEach(r=>{r.addEventListener('mouseenter',()=>{hi.src=r.dataset.img;hi.classList.add('on');});r.addEventListener('mouseleave',()=>hi.classList.remove('on'));r.addEventListener('mousemove',e=>{hi.style.left=(e.clientX+140)+'px';hi.style.top=e.clientY+'px';});});}
+
   // reading progress
   const pr=$('.progress');
   if(pr){addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});}
