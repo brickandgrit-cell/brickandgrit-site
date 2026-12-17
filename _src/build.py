@@ -139,7 +139,7 @@ def index():
 {header('')}
 <main>
 <section class="hero"><div class="blob"></div>
-  <h1><span class="row"><span>Brick</span></span><span class="row"><span>&amp;Grit</span></span></h1>
+  <h1 class="wordmark"><img src="assets/img/brand/wordmark.png" alt="Brick &amp; Grit"></h1>
   <p class="tag">Culture, built from the street up. An independent editorial platform on graffiti, street art and hip-hop, from Hamburg to the world.</p>
   <span class="scroll">Scroll ↓</span>
 </section>
