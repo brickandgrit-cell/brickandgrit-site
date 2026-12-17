@@ -316,3 +316,61 @@ STORIES += [
     ],
   },
 ]
+
+# --- Group 5: September 2026 features (texts from the published carousels and captions) ---
+STORIES += [
+  {
+    "slug": "vhils", "name": "VHILS",
+    "title": "How Vhils turned destruction into art",
+    "format": "Brick Portraits", "place": "Lisbon, Portugal", "date_h": "14 September 2026",
+    "dek": "Vhils came out of graffiti in Lisbon. Instead of adding paint to a wall, he takes it away, and faces appear from inside the city.",
+    "credit": "Photos as credited on the slides: Jose Pando Lucas, João Moreira, Chen Binle, @alexandersilva, Vhils Studio, @expandingroots, Bruno Lopes, Fernando Guerra, Lauren Cowart; archive: Vhils",
+    "body": [
+      ("p", "Vhils, born Alexandre Farto, started out in graffiti in Lisbon, a culture built on dealing directly with the city. The archive photos in the carousel show where it began: letters on walls and trains."),
+      ("p", "Over time he pushed that relationship beyond paint. Walls, concrete, posters and layers of decay stopped being the background and became his material."),
+      ("pull", "He doesn't paint the city. He reveals it."),
+      ("h", "Working backwards"),
+      ("p", "Street art usually adds something to a surface. Vhils does the opposite. He carves, drills and strips the wall back, and the faces he uncovers seem to have been there all along, hidden under the plaster."),
+      ("p", "His <em>Scratching the Surface</em> project has taken this to Rio de Janeiro, Shanghai, Alcântara and Almada. He has carved portraits into piers on Madeira and the coast at Lourinhã, wrapped a Hong Kong tram in faces and, in 2025, built <em>Door of Cairo</em> from old doors in front of the pyramids."),
+      ("h", "Every wall has a memory"),
+      ("p", "Behind the portraits is a question about cities: what they keep, what they erase, and which human stories survive under constant change. His faces come out of damaged walls almost like memories buried in the architecture."),
+      ("p", "From abandoned buildings to international institutions, he keeps using architecture as both material and memory, which is why his portraits feel like they belong to the places that carry them."),
+      ("note", "Based on the Brick &amp; Grit feature published on Instagram on 14 September 2026. Follow Vhils at <a href=\"https://www.instagram.com/vhils/\" target=\"_blank\" rel=\"noopener\">@vhils</a>."),
+    ],
+  },
+  {
+    "slug": "opake", "name": "OPAKE",
+    "title": "From graffiti to pop disintegration",
+    "format": "Brick Portraits", "place": "London, UK", "date_h": "10 September 2026",
+    "dek": "OPAKE came out of London's graffiti scene. After addiction, homelessness and recovery, he turned cartoon icons into a language of his own.",
+    "credit": "Images: Brick & Grit carousel",
+    "body": [
+      ("p", "OPAKE comes from London's graffiti scene. Today his work hangs in galleries around the world, but the handstyles and bold lines of the street are still all over it."),
+      ("p", "He takes cartoon characters everyone knows and multiplies them, twists them and piles them up until the picture is crowded and a little unstable. Childhood nostalgia turns into something more nervous."),
+      ("h", "From survival to a voice for outsiders"),
+      ("p", "Before the galleries, OPAKE went through addiction and homelessness. Recovery gave art a new purpose, and he turned his past into a platform. In 2025 he guest-edited The Big Issue's Outsider Takeover, putting overlooked creatives on the cover of a magazine that works with people facing poverty."),
+      ("pull", "The margins are where culture begins."),
+      ("h", "Control meets chaos"),
+      ("p", "Much of his recent work is made with his friend SLAWN. OPAKE's disciplined lines run into SLAWN's raw, unpredictable gestures, across series such as <em>TABOO</em>, <em>Heroes, Villains &amp; Violence</em> and <em>Super Toy</em>. Together they have painted canvases, a punching bag and a Ferrari 308."),
+      ("p", "The characters are familiar. The language is his own."),
+      ("note", "Based on the Brick &amp; Grit feature published on Instagram on 10 September 2026. Follow OPAKE at <a href=\"https://www.instagram.com/opake_art/\" target=\"_blank\" rel=\"noopener\">@opake_art</a>."),
+    ],
+  },
+  {
+    "slug": "ledania", "name": "LEDANIA",
+    "title": "The Colombian artist painting the world",
+    "format": "Brick Portraits", "place": "Bogotá, Colombia", "date_h": "7 September 2026",
+    "dek": "Diana Ordóñez, known as LEDANIA, fills walls from Bogotá to Denver and Brasília with creatures, plants and colour.",
+    "credit": "Images: Brick & Grit carousel",
+    "body": [
+      ("p", "LEDANIA was born Diana Ordóñez in Colombia. From Bogotá she has taken her work to walls around the world, turning city spaces into a universe of imaginary creatures, nature and colour."),
+      ("h", "Colour and language"),
+      ("p", "Her style is dense with detail: bold colours, shapes that wrap around each other and fantastical characters. She moves between abstraction and figuration, so plants and creatures melt into compositions that keep the eye moving."),
+      ("pull", "I paint metaphors and aim to change people's day, encouraging them to imagine something different."),
+      ("p", "The carousel shows how far that goes: a building-high face in Brasília, a long mural in Denver, a sculpted head and the painted rooms of Templo Dragón in Bogotá."),
+      ("h", "Beyond the walls"),
+      ("p", "She has also worked with brands such as IKEA, FIFA and Disney. For IKEA's ÖMSESIDIG collection in 2023 she drew on Colombian carnival masks. In Bogotá she painted a façade for Disney's <em>Encanto</em>. Each time, she carries her Colombian identity into a new context."),
+      ("note", "Based on the Brick &amp; Grit feature published on Instagram on 7 September 2026. Follow LEDANIA at <a href=\"https://www.instagram.com/ledania/\" target=\"_blank\" rel=\"noopener\">@ledania</a>."),
+    ],
+  },
+]

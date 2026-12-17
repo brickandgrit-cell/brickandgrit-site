@@ -81,14 +81,14 @@ STOPS = [
        img=("pantone", "10.jpg", "Felipe Pantone, studio work. From our Brick Portrait"),
        body=["Graffiti had been in galleries since 1973. In May 2008 a museum building became the canvas. Tate Modern asked six artists to paint its river façade for the exhibition <em>Street Art</em>: Blu, Faile, JR, Nunca, Os Gemeos and Sixeart.",
              "It was the first major public museum display of street art in London. The move from the street to the institution has gone on since, and so has the debate about what graffiti loses on the way."],
-       links=["pantone", "ivano-atzori", "v0y4g3"],
+       links=["pantone", "vhils", "opake", "ivano-atzori", "v0y4g3"],
        sources=[("Tate: Street Art at Tate Modern", "https://www.tate.org.uk/press/press-releases/street-art-tate-modern")]),
   dict(n="10", when="Today", city="Everywhere", pts=["lv", "bog"], color="#FF2E88", ink="#0b0b0b",
        title="Still a name", themes=["walls", "letters", "galleries"],
        img=("isco", "07.jpg", "ISCO's winning billboard, Bogotá. From our interview"),
        body=["The scale has changed. Felipe Pantone has painted a 25-storey mural in Jersey City and shown his work on the Sphere in Las Vegas. Writers work with brands, museums and games.",
              "And the core is still the same. Above one of Bogotá's busiest avenues, ISCO and his partner Domie painted a billboard in 20 minutes with a police camera below them. REVOK chose it as the winner of the first Brick & Grit Writers League. A name, and the need to be seen, just like in 1967."],
-       links=["isco", "writers-league", "jelous", "revok"],
+       links=["isco", "writers-league", "ledania", "jelous", "revok"],
        sources=[("Brick & Grit interview with ISCO", "../interviews/isco/"), ("Brick & Grit portrait of Felipe Pantone", "../stories/pantone/")]),
 ]
 

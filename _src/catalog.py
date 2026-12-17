@@ -9,7 +9,7 @@ NEW = {s["slug"]: s for s in NS.STORIES}
 
 GROUPS = [("interviews","Interviews","Brick by Brick"),("magazine","Magazine","Stories & reportage"),("artists","Artists","Brick Portraits & features")]
 FILTERS = [("interviews", "Interviews"), ("portraits", "Brick Portraits"), ("magazine", "Magazine"), ("league", "Writers League")]
-MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "ENERI", "DAIM", "v0y4g3", "Wholetrain", "BOOGIE", "VILE", "SCAE", "SOFLES", "Brick Atlas"]
+MARQUEE = ["Dejoe", "Jet Leg", "RISK", "CRASH", "JELOUS", "ISCO", "REVOK", "Lady Pink", "Felipe Pantone", "Ivano Atzori", "HEIS", "Uptown Danny", "Propaganda", "Virgil Abloh", "ENERI", "DAIM", "v0y4g3", "Wholetrain", "BOOGIE", "VILE", "SCAE", "SOFLES", "VHILS", "OPAKE", "LEDANIA", "The Line"]
 
 def slides(slug, n, start=1):
     return [f"{i:02d}.jpg" for i in range(start, n + 1)]
@@ -71,6 +71,12 @@ STORIES = [
       color="#1F6FEB", ink="#ffffff", cover="01.jpg", slides=slides("revok", 10), ig="https://www.instagram.com/p/Dd9piKulpzi/", name="REVOK"),
   legacy("lady-pink", section="interviews", label="Interview 002", filter="interviews", group="interviews", date_h="September 2026", place="New York City",
       color="#FF5FA2", ink="#0b0b0b", cover="01.jpg", slides=slides("lady-pink", 10), ig="https://www.instagram.com/p/DdZWOzwiIIS/", name="Lady Pink"),
+  new("vhils", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#B5A99A", ink="#0b0b0b", cover="01.jpg", slides=slides("vhils", 20), ig="https://www.instagram.com/p/DdRw3NCCBQ6/"),
+  new("opake", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#3D8BFF", ink="#ffffff", cover="01.jpg", slides=slides("opake", 20), ig="https://www.instagram.com/p/DdHUvlZCMPW/"),
+  new("ledania", section="stories", label="Brick Portraits", filter="portraits", group="artists",
+      color="#9B2BD6", ink="#ffffff", cover="01.jpg", slides=slides("ledania", 18), ig="https://www.instagram.com/p/Dc_nTCNCB5s/"),
   new("pantone", section="stories", label="Brick Portraits", filter="portraits", group="artists",
       color="#0A3DFF", ink="#ffffff", cover="01.jpg", slides=slides("pantone", 20), ig="https://www.instagram.com/p/DcoG726CJEp/"),
 ]

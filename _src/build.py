@@ -27,7 +27,7 @@ def header(pre):
     <a href="{pre}index.html#interviews">Interviews</a>
     <a href="{pre}index.html#magazine">Magazine</a>
     <a href="{pre}index.html#artists">Artists</a>
-    <a href="{pre}brick-atlas/">Brick Atlas</a>
+    <a href="{pre}the-line/">The Line</a>
     <a href="{pre}index.html#about">About</a>
     <a href="{pre}index.html#work">Work with us</a>
   </nav>
@@ -147,7 +147,7 @@ def index():
 {groups}
 <section class="duo">
   <a class="tile" href="writers-league/" style="--c:#E8231F;--ci:#fff"><small>Writers League · First edition</small><h3>ISCO wins.<br>REVOK made the call.</h3><span>Read the verdict ↗</span></a>
-  <a class="tile" href="brick-atlas/" style="--c:#f4f1ea;--ci:#0b0b0b"><small>Brick Atlas · Chapter 01</small><h3>New York writing,<br>1971–1999.</h3><span>Explore the atlas ↗</span></a>
+  <a class="tile" href="the-line/" style="--c:#f4f1ea;--ci:#0b0b0b"><small>Brick Atlas · The Line</small><h3>A history of graffiti<br>in ten stops.</h3><span>Ride the line ↗</span></a>
 </section>
 <section class="section" id="about"><div class="split">
   <div class="big-quote reveal">Born with grit.<br><em>Building</em> with brick.</div>
@@ -183,6 +183,8 @@ def main():
         os.makedirs(os.path.join(OUT, sec), exist_ok=True)
         open(os.path.join(OUT, sec, "index.html"), "w").write(redirect("../index.html" + anchor))
     open(os.path.join(OUT, "404.html"), "w").write(redirect("/"))
+    os.makedirs(os.path.join(OUT, "brick-atlas"), exist_ok=True)
+    open(os.path.join(OUT, "brick-atlas", "index.html"), "w").write(redirect("../the-line/"))
     print("built", len(st), "stories")
     import the_line; the_line.main()
 
