@@ -111,9 +111,13 @@ def article(s, nxt):
 
 def card(s):
     style = f'--c:{s["color"]};--ci:{s["ink"]}'
-    img = f'<img src="assets/img/{s["slug"]}/{s["cover"]}" alt="" loading="lazy">' if s.get("cover") else ""
+    if s.get("cover"):
+        pic = f'<div class="pic"><img src="assets/img/{s["slug"]}/{s["cover"]}" alt="" loading="lazy"></div>'
+    else:
+        pull = next((t for k, t in [(b[0], b[1]) for b in s.get("body", [])] if k == "pull"), "")
+        pic = f'<div class="pic type"><span class="t-k">Brick by Brick</span><span class="t-n">{E(s.get("name") or "")}</span><span class="t-q">“{E(pull)}”</span></div>'
     return f"""<a class="card" href="{C.url(s)}" data-f="{s['filter']}" style="{style}">
-  <div class="pic">{img}</div>
+  {pic}
   <div class="meta"><span class="kicker">{E(s['label'])}</span><h3>{E(s.get('name') or s['title'])}</h3><p>{E(s['title'])}</p></div>
 </a>"""
 
